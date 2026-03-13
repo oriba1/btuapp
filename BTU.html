@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Calculadora BTU Profissional</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.app{
+background:#1e293b;
+padding:20px;
+border-radius:14px;
+max-width:420px;
+margin:auto;
+}
+
+input,select{
+width:90%;
+padding:12px;
+margin:6px;
+border-radius:8px;
+border:none;
+font-size:16px;
+}
+
+button{
+width:95%;
+padding:14px;
+margin-top:8px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+.calc{background:#2563eb;color:white;}
+.whats{background:#22c55e;color:white;}
+.copy{background:#f59e0b;color:white;}
+.pdf{background:#8b5cf6;color:white;}
+
+.result{
+margin-top:15px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<h2>🧊 Calculadora BTU</h2>
+
+<input id="cliente" placeholder="Nome do cliente">
+
+<input id="area" type="number" placeholder="Área (m²)">
+
+<input id="pessoas" type="number" placeholder="Número de pessoas">
+
+<input id="eletronicos" type="number" placeholder="Eletrônicos (TV, PC...)">
+
+<select id="sol">
+<option value="0">Sem sol</option>
+<option value="800">Muito sol</option>
+</select>
+
+<input id="instalacao" type="number" placeholder="Valor da instalação">
+
+<button class="calc" onclick="calcular()">Calcular BTU</button>
+
+<div class="result" id="resultado"></div>
+
+<button class="copy" onclick="copiar()">Copiar orçamento</button>
+
+<button class="whats" onclick="whatsapp()">Enviar WhatsApp</button>
+
+<button class="pdf" onclick="gerarPDF()">Gerar PDF</button>
+
+</div>
+
+<script>
+
+var mensagem="";
+
+function calcular(){
+
+var cliente=document.getElementById("cliente").value;
+var area=document.getElementById("area").value;
+var pessoas=document.getElementById("pessoas").value;
+var eletronicos=document.getElementById("eletronicos").value;
+var sol=document.getElementById("sol").value;
+var instalacao=document.getElementById("instalacao").value;
+
+var btu=(area*600)+(pessoas*600)+(eletronicos*600)+(area*sol);
+
+var modelo="";
+
+if(btu<=9000){modelo="9000 BTU";}
+else if(btu<=12000){modelo="12000 BTU";}
+else if(btu<=18000){modelo="18000 BTU";}
+else if(btu<=24000){modelo="24000 BTU";}
+else{modelo="Acima de 24000 BTU";}
+
+document.getElementById("resultado").innerHTML=
+"BTU necessário: "+Math.round(btu)+"<br>"+
+"Ar recomendado: "+modelo;
+
+mensagem=
+"🧊 ORÇAMENTO AR CONDICIONADO\n\n"+
+"Cliente: "+cliente+"\n"+
+"Área: "+area+" m²\n"+
+"Pessoas: "+pessoas+"\n"+
+"Eletrônicos: "+eletronicos+"\n\n"+
+"BTU necessário: "+Math.round(btu)+"\n"+
+"Modelo indicado: "+modelo+"\n\n"+
+"Instalação: R$ "+instalacao;
+
+}
+
+function copiar(){
+
+navigator.clipboard.writeText(mensagem);
+alert("Orçamento copiado");
+
+}
+
+function whatsapp(){
+
+navigator.share({
+title:"Orçamento",
+text:mensagem
+});
+
+}
+
+function gerarPDF(){
+
+const { jsPDF } = window.jspdf;
+
+var doc = new jsPDF();
+
+doc.text("Orçamento Ar Condicionado",20,20);
+doc.text(mensagem,20,40);
+
+doc.save("orcamento-ar-condicionado.pdf");
+
+}
+
+</script>
+
+</body>
+</html>
